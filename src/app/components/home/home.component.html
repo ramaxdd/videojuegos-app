@@ -1,0 +1,69 @@
+<div class="home-container">
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Sistema de Gestión v{{ appVersion }}</span>
+      <h1 class="hero-title">
+        Bienvenido a <span class="accent">{{ appNombre }}</span>
+      </h1>
+      <p class="hero-subtitle">
+        Tu catálogo personal de videojuegos. Explorá, descubrí y gestioná
+        tu colección de títulos favoritos en un solo lugar.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">{{ totalJuegos }}</span>
+          <span class="stat-label">Juegos registrados</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Plataformas</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Gratis</span>
+        </div>
+      </div>
+      <a routerLink="/listado" class="cta-btn">
+        Ver Catálogo <span class="btn-arrow">→</span>
+      </a>
+    </div>
+    <div class="hero-art">🎮</div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2 class="section-title">¿Qué podés hacer?</h2>
+    <div class="features-grid">
+      @for (feature of caracteristicas; track feature.titulo) {
+        <div class="feature-card">
+          <span class="feature-icon">{{ feature.icono }}</span>
+          <h3 class="feature-title">{{ feature.titulo }}</h3>
+          <p class="feature-desc">{{ feature.descripcion }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="about-content">
+      <h2>Sobre el Sistema</h2>
+      <p>
+        <strong>{{ appNombre }}</strong> es una aplicación desarrollada con Angular que permite
+        gestionar y visualizar información sobre videojuegos. Cada título incluye datos
+        como género, desarrollador, año de lanzamiento, plataforma, calificación,
+        disponibilidad y precio.
+      </p>
+      <p>
+        Navegá al catálogo para explorar los <strong>{{ totalJuegos }} juegos</strong> disponibles
+        y conocer todos sus detalles.
+      </p>
+    </div>
+  </section>
+
+</div>

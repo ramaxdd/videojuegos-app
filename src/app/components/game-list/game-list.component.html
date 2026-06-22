@@ -1,0 +1,125 @@
+<div class="list-container">
+
+  <!-- Header -->
+  <div class="list-header">
+    <div>
+      <h1 class="list-title">Catálogo de <span class="accent">Videojuegos</span></h1>
+      <p class="list-subtitle">{{ videojuegos.length }} títulos registrados en el sistema</p>
+    </div>
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        placeholder="Buscar por título, género o desarrollador..."
+        (input)="onBusqueda($event)"
+        class="search-input"
+      />
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros">
+    <button
+      class="filtro-btn"
+      [class.active]="filtro === 'todos'"
+      (click)="setFiltro('todos')"
+    >
+      Todos ({{ videojuegos.length }})
+    </button>
+    <button
+      class="filtro-btn"
+      [class.active]="filtro === 'disponible'"
+      (click)="setFiltro('disponible')"
+    >
+      ✅ Disponibles
+    </button>
+    <button
+      class="filtro-btn"
+      [class.active]="filtro === 'noDisponible'"
+      (click)="setFiltro('noDisponible')"
+    >
+      🔒 No Disponibles
+    </button>
+  </div>
+
+  <!-- Sin resultados -->
+  @if (videojuegosFiltrados.length === 0) {
+    <div class="empty-state">
+      <span class="empty-icon">🕹️</span>
+      <p>No se encontraron juegos que coincidan con tu búsqueda.</p>
+    </div>
+  }
+
+  <!-- Tabla de videojuegos -->
+  @if (videojuegosFiltrados.length > 0) {
+    <div class="table-wrapper">
+      <table class="game-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Título</th>
+            <th>Género</th>
+            <th>Desarrollador</th>
+            <th>Año</th>
+            <th>Plataforma</th>
+            <th>Calificación</th>
+            <th>Estado</th>
+            <th>Precio (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (juego of videojuegosFiltrados; track juego.id) {
+            <tr [class.no-disponible]="!juego.disponible">
+              <td class="td-id">{{ juego.id }}</td>
+
+              <td class="td-titulo">
+                <!-- Pipe: UpperCase en título -->
+                <span class="titulo-text">{{ juego.titulo }}</span>
+                <!-- @If: destacar juegos con calificación perfecta -->
+                @if (juego.calificacion === 10) {
+                  <span class="badge-perfect">🏆 Obra maestra</span>
+                }
+              </td>
+
+              <td class="td-genero">{{ juego.genero }}</td>
+
+              <!-- Pipe: UpperCase en desarrollador -->
+              <td class="td-dev">{{ juego.desarrollador | uppercase }}</td>
+
+              <td class="td-anio">{{ juego.anioLanzamiento }}</td>
+
+              <td class="td-plataforma">{{ juego.plataforma }}</td>
+
+              <td class="td-cal">
+                <span class="stars">{{ getEstrellas(juego.calificacion) }}</span>
+                <span class="cal-numero">{{ juego.calificacion }}/10</span>
+              </td>
+
+              <td class="td-estado">
+                @if (juego.disponible) {
+                  <span class="badge badge-disponible">Disponible</span>
+                } @else {
+                  <span class="badge badge-no-disponible">No disponible</span>
+                }
+              </td>
+
+              <!-- Pipe: Currency para precio -->
+              <td class="td-precio">
+                @if (juego.disponible) {
+                  {{ juego.precioUSD | currency:'USD':'symbol':'1.2-2' }}
+                } @else {
+                  <span class="precio-na">—</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="resultados-count">
+      Mostrando {{ videojuegosFiltrados.length }} de {{ videojuegos.length }} juegos
+    </p>
+  }
+
+</div>
